@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An interactive field guide to space travel, with a flight check, an observatory, and a crew log.">
+    <meta name="theme-color" content="#0a1323">
+    <title>Offworld — Beyond Earth</title>
+    <link rel="icon" href="assets/images/offworld-icon.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="assets/vendor/jquery-3.7.1.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"><span class="spark"></span></span>
+          <img src="assets/type/offworld.webp" width="112" alt="Offworld">
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#flight-check">Flight Check</a>
+          <a href="#observatory">Observatory</a>
+          <a href="#crew-log">Crew Log</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="spark" aria-hidden="true"></span> A field guide to space travel</p>
+            <h1 id="hero-heading" class="hero-title">
+              <span class="sr-only">Beyond Earth.</span>
+              <img class="title-first" src="assets/type/beyond.webp" alt="">
+              <img class="title-second" src="assets/type/earth.webp" alt="">
+            </h1>
+            <p class="hero-intro">We went chasing ever-increasing returns on capital and ruined the only planet with coffee. The line went up, so now we have to as well.</p>
+            <button type="button" class="action-button launch-button" id="blastoff">
+              Blastoff <span class="arrow" aria-hidden="true"></span>
+            </button>
+          </div>
+          <img class="hero-art" src="assets/images/launch.webp" alt="" fetchpriority="high">
+        </div>
+      </section>
+
+      <section class="paper" id="flight-check" aria-labelledby="flight-heading">
+        <div class="wrap split-section flight-section">
+          <div class="section-copy">
+            <h2 id="flight-heading" class="display-heading" tabindex="-1">
+              <span class="sr-only">Flight Check</span>
+              <img src="assets/type/flight-check.webp" alt="">
+            </h2>
+            <p>Welcome, traveller. Let’s get to know you before launch.</p>
+          </div>
+          <div class="flight-panel">
+            <fieldset class="interest-options">
+              <legend>Are you interested in astronomy?</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="astronomy" value="yes">
+                  <span>Yes</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="astronomy" value="no">
+                  <span>No</span>
+                </label>
+              </div>
+            </fieldset>
+            <p class="interest-reply" id="interest-reply" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="observatory" id="observatory" aria-labelledby="observatory-heading">
+        <div class="wrap">
+          <div class="gallery-header">
+            <h2 id="observatory-heading" class="display-heading">
+              <span class="sr-only">Observatory</span>
+              <img src="assets/type/observatory.webp" alt="">
+            </h2>
+            <p>Select an image to turn over its card.</p>
+          </div>
+          <div class="gallery">
+            <article class="observation">
+              <h3 class="sr-only" id="pillars-title">Pillars of Creation</h3>
+              <button type="button" class="flip-card" aria-expanded="false"
+                aria-labelledby="pillars-action pillars-title" aria-controls="pillars-notes">
+                <span class="sr-only card-action" id="pillars-action">Show description of</span>
+                <span class="card-inner">
+                  <span class="card-front" aria-hidden="true">
+                    <img src="assets/images/pillars.webp" alt="" loading="lazy">
+                    <span class="card-caption">
+                      <img src="assets/type/pillars-front.webp" alt="">
+                      <span class="flip-icon">↻</span>
+                    </span>
+                  </span>
+                  <span class="card-back" id="pillars-notes" aria-hidden="true">
+                    <span class="spark" aria-hidden="true"></span>
+                    <img class="card-heading" src="assets/type/pillars.webp" alt="">
+                    <span class="card-description" id="pillars-description">Towering clouds of cosmic dust and gas within the Eagle Nebula, where new stars are born.</span>
+                    <span class="flip-icon" aria-hidden="true">↶</span>
+                  </span>
+                </span>
+              </button>
+            </article>
+            <article class="observation">
+              <h3 class="sr-only" id="starbirth-title">Blazing Starbirth</h3>
+              <button type="button" class="flip-card" aria-expanded="false"
+                aria-labelledby="starbirth-action starbirth-title" aria-controls="starbirth-notes">
+                <span class="sr-only card-action" id="starbirth-action">Show description of</span>
+                <span class="card-inner">
+                  <span class="card-front" aria-hidden="true">
+                    <img src="assets/images/starbirth.webp" alt="" loading="lazy">
+                    <span class="card-caption">
+                      <img src="assets/type/starbirth-front.webp" alt="">
+                      <span class="flip-icon">↻</span>
+                    </span>
+                  </span>
+                  <span class="card-back" id="starbirth-notes" aria-hidden="true">
+                    <span class="spark" aria-hidden="true"></span>
+                    <img class="card-heading" src="assets/type/starbirth.webp" alt="">
+                    <span class="card-description" id="starbirth-description">A vibrant stellar nursery in the Large Magellanic Cloud, showcasing the dramatic formation of new stars.</span>
+                    <span class="flip-icon" aria-hidden="true">↶</span>
+                  </span>
+                </span>
+              </button>
+            </article>
+            <article class="observation">
+              <h3 class="sr-only" id="rings-title">Rings of Relativity</h3>
+              <button type="button" class="flip-card" aria-expanded="false"
+                aria-labelledby="rings-action rings-title" aria-controls="rings-notes">
+                <span class="sr-only card-action" id="rings-action">Show description of</span>
+                <span class="card-inner">
+                  <span class="card-front" aria-hidden="true">
+                    <img src="assets/images/rings.webp" alt="" loading="lazy">
+                    <span class="card-caption">
+                      <img src="assets/type/rings-front.webp" alt="">
+                      <span class="flip-icon">↻</span>
+                    </span>
+                  </span>
+                  <span class="card-back" id="rings-notes" aria-hidden="true">
+                    <span class="spark" aria-hidden="true"></span>
+                    <img class="card-heading" src="assets/type/rings.webp" alt="">
+                    <span class="card-description" id="rings-description">A distant galaxy distorted into a glowing ring by gravitational lensing, demonstrating Einstein’s theory of general relativity.</span>
+                    <span class="flip-icon" aria-hidden="true">↶</span>
+                  </span>
+                </span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="paper" id="crew-log" aria-labelledby="crew-heading">
+        <div class="wrap split-section crew-section">
+          <div class="section-copy">
+            <h2 id="crew-heading" class="display-heading">
+              <span class="sr-only">Crew Log</span>
+              <img src="assets/type/crew-log.webp" alt="">
+            </h2>
+            <p>Leave your name and email in the flight log.</p>
+          </div>
+          <form class="crew-form" id="crew-form" novalidate>
+            <div class="form-fields">
+              <label for="crew-name">Name
+                <input id="crew-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+              </label>
+              <label for="crew-email">Email address
+                <input id="crew-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </label>
+            </div>
+            <button class="action-button log-button" type="submit">
+              Sign the log <span class="arrow" aria-hidden="true"></span>
+            </button>
+            <div class="form-status" role="status">
+              <div class="notice notice-error" id="crew-error" hidden>
+                <h3><img src="assets/type/error.webp" alt="Error"></h3>
+                <p>Huston, we have a problem.</p>
+              </div>
+              <div class="notice notice-success" id="crew-success" hidden>
+                <h3><img src="assets/type/success.webp" alt="Success"></h3>
+                <p>That’s one small step for man, one giant leap for mankind.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <small>Observatory imagery courtesy of NASA and ESA.</small>
+        <a href="#top">Back to top <span class="arrow arrow-up" aria-hidden="true"></span></a>
+      </div>
+    </footer>
+
+    <script>
+      window.addEventListener("load", () => {
+        alert("Greetings\n\nWelcome traveller, refuel here as I am sure there is more to your journey");
+      }, { once: true });
+    </script>
+  </body>
+</html>
